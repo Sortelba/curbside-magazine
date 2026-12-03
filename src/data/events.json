@@ -1,5 +1,95 @@
 [
   {
+    "id": "event_1796321230901",
+    "title": "Skateboard Contest in der Skatehalle Meißen",
+    "date": "02.01.2027",
+    "startDateUtc": "2027-01-02",
+    "location": "Eckpunkt Skatehalle Meißen, Goethestraße 29, 01662 Meißen",
+    "link": "https://sachsenboarders.de/event-skateboard/events/skateboard-contest-in-der-skatehalle-meissen.3573.html",
+    "description": "Das neue Jahr startet mit einem Skateboard Contest in der Eckpunkt Skatehalle Meißen!\n\n12:00 – 13:30 Uhr: Anmeldung\nab 14:00 Uhr: Contest mit Lines, Rock the Piano und Highest Ollie\n\nIm Anschluss gibt's ein Konzert mit Onetaek.",
+    "flyerUrl": ""
+  },
+  {
+    "id": "event_1796321083634_6",
+    "title": "Skaten macht stark! 2027",
+    "date": "18.09.2027",
+    "startDateUtc": "2027-09-18",
+    "location": "Skatelounge Gießen, Gießen",
+    "link": "https://www.gjw-hessen.de",
+    "description": "Skateboard-Workshop für Jugendliche zwischen 10 und 16 Jahren: Hier lernst du die Basics und erste Tricks auf dem Board.",
+    "flyerUrl": ""
+  },
+  {
+    "id": "event_1796321083634_5",
+    "title": "Fest Cup Karlsruhe 2027",
+    "date": "22.07.2027 - 25.07.2027",
+    "startDateUtc": "2027-07-22",
+    "location": "Sparda-Sportpark, Karlsruhe",
+    "link": "https://festcup.de",
+    "description": "Der FEST CUP bei DAS FEST in Karlsruhe bringt Skateboarder, BMXer und Inline-Skater aus ganz Europa zusammen. Auf der Miniramp mit Spine zeigen internationale Top-Athleten ihre Tricks.",
+    "flyerUrl": ""
+  },
+  {
+    "id": "event_1796321083634_4",
+    "title": "Münster Monster Mastership 2027",
+    "date": "25.06.2027 - 26.06.2027",
+    "startDateUtc": "2027-06-25",
+    "location": "Am Hawerkamp, Münster",
+    "link": "https://vainstream.com",
+    "description": "Die legendäre Münster Monster Mastership ist zurück – mit Contest, Jam und Miniramp sowie einem exklusiven Vert-Showcase weltbekannter Skateboard-Ikonen in der Halfpipe beim Vainstream Rockfest.",
+    "flyerUrl": ""
+  },
+  {
+    "id": "event_1796321083634_3",
+    "title": "DNA Festival 2027",
+    "date": "11.06.2027 - 13.06.2027",
+    "startDateUtc": "2027-06-11",
+    "location": "Große Freiheit 36, Hamburg",
+    "link": "https://www.dna-festival.de",
+    "description": "Urbanes Festival rund um Street-Dance, Breaking und Hip-Hop-Kultur. Mit dabei: der traditionsreiche Rocking Colors Graffiti Jam, bei dem verschiedene Generationen der Hamburger Graffiti-Szene zusammenkommen.",
+    "flyerUrl": ""
+  },
+  {
+    "id": "event_1796321083634_2",
+    "title": "Butcher Jam 2027",
+    "date": "14.05.2027 - 16.05.2027",
+    "startDateUtc": "2027-05-14",
+    "location": "Jugendpark Schlachthof, Flensburg",
+    "link": "https://sportpiraten.com",
+    "description": "Der Butcher Jam in Flensburg ist eines der größten BMX-Freestyle-Festivals in Norddeutschland – mit internationalen Profis, Contest und Jam im Park.",
+    "flyerUrl": ""
+  },
+  {
+    "id": "event_1796321083634_1",
+    "title": "X-MAS JAM 2026 – iPunkt Skateland",
+    "date": "12.12.2026",
+    "startDateUtc": "2026-12-12",
+    "location": "iPunkt Skateland, Hamburg",
+    "link": "https://stuntskate.de/kursplan/contest-x-mas-jam-ipunkt-skateland-hamburg/",
+    "description": "Der traditionelle X-Mas Jam im iPunkt Skateland Hamburg gehört zu den bekanntesten Inline-Skate-Events im Winter. Park und Street, Jam-Format.",
+    "flyerUrl": ""
+  },
+  {
+    "id": "event_1796321083634_0",
+    "title": "WCMX-Treffen im Heizhaus Leipzig",
+    "date": "06.12.2026",
+    "startDateUtc": "2026-12-06",
+    "location": "Heizhaus Leipzig, Alte Salzstraße 63, Leipzig",
+    "link": "https://sitnskate.de/termine/wcmx-leipzig",
+    "description": "Regelmäßiges WCMX-Treffen (Wheelchair Motocross) im Heizhaus Leipzig: Jeden ersten Sonntag im Monat wird mit Rollstühlen im Skatepark gefahren und an Tricks gefeilt.\n\nDer Eintritt ist frei.",
+    "flyerUrl": ""
+  },
+  {
+    "id": "event_1796320989746",
+    "title": "Open House at The Boardr HQ",
+    "date": "11.11.2027",
+    "startDateUtc": "2027-11-11",
+    "location": "Tampa, Florida",
+    "link": "https://www.theboardr.com/events/4399/Open_House_at_The_Boardr_HQ",
+    "description": "A mellow session for all our friends in town.",
+    "flyerUrl": "https://theboardr.blob.core.windows.net/eventsicons/4399hero600.jpg"
+  },
+  {
     "id": "event_1796320731436",
     "title": "X-Mas Contest – Reithalle Ulm",
     "date": "19.12.2026",
@@ -244,15 +334,6 @@
     "location": "Waldo RV and Motorsports Park, Waldo (Florida), USA",
     "link": "https://theboardr.com/events/4363/Swampfest_Presented_by_Monster_Energy",
     "description": "BMX- und Skateboard-Festival von The Boardr im Waldo RV and Motorsports Park in Florida.\n\nDisziplin: Street · offen"
-  },
-  {
-    "id": "event_sec_15",
-    "title": "Lake Murray Country Open",
-    "date": "02.04.2027 - 04.04.2027",
-    "startDateUtc": "2027-04-02",
-    "location": "Irmo / Columbia (South Carolina), USA",
-    "link": "https://theboardr.com/events/4371/Lake_Murray_Country_Open",
-    "description": "Contest der Boardr Series. Weitere Details sind noch nicht veröffentlicht.\n\nDisziplin: Street · offen"
   },
   {
     "id": "event_sec_16",
