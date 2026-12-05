@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-12-05",
   "spots": [
     {
       "id": "park_52d07620_5d42186",
@@ -119,6 +119,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_61d31284_17d05296",
+      "name": "Aktivitetsparken",
+      "type": "park",
+      "lat": 61.31284,
+      "lng": 17.052956,
+      "url": "https://www.google.com/maps/search/?api=1&query=61.312840,17.052956",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_35d12290_m90d00882",
       "name": "Al Town D.I.Y. Skatepark",
       "type": "park",
@@ -144,6 +153,15 @@
       "lat": -27.360009,
       "lng": 152.9707,
       "url": "https://www.google.com/maps/search/?api=1&query=-27.360009,152.970700",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_60d67953_17d15976",
+      "name": "Alderholmens Skatepark",
+      "type": "park",
+      "lat": 60.679529,
+      "lng": 17.159763,
+      "url": "https://www.google.com/maps/search/?api=1&query=60.679529,17.159763",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -602,6 +620,15 @@
       "source": "Von dir geschickt"
     },
     {
+      "id": "park_63d60847_22d78776",
+      "name": "Bennäs Skatepark",
+      "type": "park",
+      "lat": 63.608475,
+      "lng": 22.787759,
+      "url": "https://www.google.com/maps/search/?api=1&query=63.608475,22.787759",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_40d71240_m74d06695",
       "name": "Berry Lane Skatepark",
       "type": "park",
@@ -726,6 +753,15 @@
       "lat": -43.488109,
       "lng": 172.583159,
       "url": "https://www.google.com/maps/search/?api=1&query=-43.488109,172.583159",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_61d80091_16d55969",
+      "name": "Björkparken Delsbo",
+      "type": "park",
+      "lat": 61.80091,
+      "lng": 16.559685,
+      "url": "https://www.google.com/maps/search/?api=1&query=61.800910,16.559685",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -1708,6 +1744,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_61d80064_16d55944",
+      "name": "Delsbo Skateboardpark",
+      "type": "park",
+      "lat": 61.80064,
+      "lng": 16.559439,
+      "url": "https://www.google.com/maps/search/?api=1&query=61.800640,16.559439",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_47d48197_11d11980",
       "name": "Der Streifen - Skatepark Garmisch-Partenkirchen",
       "type": "park",
@@ -1787,6 +1832,15 @@
       "lat": -26.889396,
       "lng": -49.245278,
       "url": "https://www.google.com/maps/search/?api=1&query=-26.889396,-49.245278",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_22d39093_114d20893",
+      "name": "Dragon IX Club Skatepark 全天候室內滑板場",
+      "type": "park",
+      "lat": 22.390927,
+      "lng": 114.208935,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.390927,114.208935",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -2596,6 +2650,33 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_23d10436_113d35399",
+      "name": "Guangzhou Exhibition Park （North Gate）",
+      "type": "park",
+      "lat": 23.104357,
+      "lng": 113.353987,
+      "url": "https://www.google.com/maps/search/?api=1&query=23.104357,113.353987",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_23d15105_113d26770",
+      "name": "Guangzhou Sculpture Park （West Gate）",
+      "type": "park",
+      "lat": 23.151047,
+      "lng": 113.267702,
+      "url": "https://www.google.com/maps/search/?api=1&query=23.151047,113.267702",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_23d05485_113d39136",
+      "name": "Guangzhou University Town Stadium",
+      "type": "park",
+      "lat": 23.054846,
+      "lng": 113.391363,
+      "url": "https://www.google.com/maps/search/?api=1&query=23.054846,113.391363",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_59d26391_18d08900",
       "name": "Gubbängen Skatepark",
       "type": "park",
@@ -2622,6 +2703,15 @@
       "description": "This is the first ever skatepark in the Northern parts of Uganda. Raising talents zin youths through creative workplaces and workshops.",
       "url": "https://www.google.com/maps/search/?api=1&query=2.742410,32.325800",
       "source": "Skatehive-Karte"
+    },
+    {
+      "id": "park_61d35479_16d39572",
+      "name": "Gumpels Skate and Arts",
+      "type": "park",
+      "lat": 61.354795,
+      "lng": 16.395725,
+      "url": "https://www.google.com/maps/search/?api=1&query=61.354795,16.395725",
+      "source": "My Maps „Skatemap2026“"
     },
     {
       "id": "park_m30d97939_150d24246",
@@ -2723,6 +2813,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_62d62726_17d95223",
+      "name": "Härnösands Skatepark",
+      "type": "park",
+      "lat": 62.62726,
+      "lng": 17.952233,
+      "url": "https://www.google.com/maps/search/?api=1&query=62.627260,17.952233",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_40d58609_m98d41152",
       "name": "Hasting Skatepark",
       "type": "park",
@@ -2777,6 +2876,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_23d12911_113d26439",
+      "name": "Hero skate shop",
+      "type": "park",
+      "lat": 23.12911,
+      "lng": 113.264385,
+      "url": "https://www.google.com/maps/search/?api=1&query=23.129110,113.264385",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_59d26007_18d04124",
       "name": "Highvalley Skateworld",
       "type": "park",
@@ -2813,12 +2921,30 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_64d99527_25d44053",
+      "name": "Hiukkavaaran skeittihalli",
+      "type": "park",
+      "lat": 64.995274,
+      "lng": 25.440534,
+      "url": "https://www.google.com/maps/search/?api=1&query=64.995274,25.440534",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_40d66588_m74d20372",
       "name": "Holland Playfield & Skatepark",
       "type": "park",
       "lat": 40.665881,
       "lng": -74.203717,
       "url": "https://www.google.com/maps/search/?api=1&query=40.665881,-74.203717",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_65d00821_25d45332",
+      "name": "Hollihaka Skatepark",
+      "type": "park",
+      "lat": 65.008211,
+      "lng": 25.453325,
+      "url": "https://www.google.com/maps/search/?api=1&query=65.008211,25.453325",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -2830,6 +2956,15 @@
       "description": "awesome park on the island",
       "url": "https://www.google.com/maps/search/?api=1&query=27.510756,-82.714555",
       "source": "Skatehive-Karte"
+    },
+    {
+      "id": "park_22d31443_114d26026",
+      "name": "Hong Kong Velodrome Park Skatepark",
+      "type": "park",
+      "lat": 22.31443,
+      "lng": 114.260257,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.314430,114.260257",
+      "source": "My Maps „Skatemap2026“"
     },
     {
       "id": "park_52d30807_4d63602",
@@ -2874,6 +3009,15 @@
       "lat": -34.030349,
       "lng": 18.3551,
       "url": "https://www.google.com/maps/search/?api=1&query=-34.030349,18.355100",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_65d02771_25d52181",
+      "name": "Hovinsuon Skeittipuisto",
+      "type": "park",
+      "lat": 65.027711,
+      "lng": 25.521814,
+      "url": "https://www.google.com/maps/search/?api=1&query=65.027711,25.521814",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -2995,6 +3139,24 @@
       "source": "Skatehive-Karte"
     },
     {
+      "id": "park_65d08866_25d69596",
+      "name": "Jäälin skeittiparkki",
+      "type": "park",
+      "lat": 65.088659,
+      "lng": 25.695965,
+      "url": "https://www.google.com/maps/search/?api=1&query=65.088659,25.695965",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_61d71328_16d16772",
+      "name": "Järvsö skills park",
+      "type": "park",
+      "lat": 61.713279,
+      "lng": 16.167721,
+      "url": "https://www.google.com/maps/search/?api=1&query=61.713279,16.167721",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_56d87793_23d94591",
       "name": "Jaunmārupes Skatepark",
       "type": "park",
@@ -3040,12 +3202,30 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_62d76885_22d83690",
+      "name": "joker skate",
+      "type": "park",
+      "lat": 62.768852,
+      "lng": 22.836899,
+      "url": "https://www.google.com/maps/search/?api=1&query=62.768852,22.836899",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_59d02492_6d04071",
       "name": "Jørpeland skatepark",
       "type": "park",
       "lat": 59.024921,
       "lng": 6.040715,
       "url": "https://www.google.com/maps/search/?api=1&query=59.024921,6.040715",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_62d78262_22d80391",
+      "name": "Joupiska skatepark",
+      "type": "park",
+      "lat": 62.782623,
+      "lng": 22.803907,
+      "url": "https://www.google.com/maps/search/?api=1&query=62.782623,22.803907",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -3301,6 +3481,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_65d73878_24d56506",
+      "name": "Kemi Skatepark by Schneestern Scandinavia",
+      "type": "park",
+      "lat": 65.738779,
+      "lng": 24.565062,
+      "url": "https://www.google.com/maps/search/?api=1&query=65.738779,24.565062",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_57d23121_m2d44031",
       "name": "Kemnay Skatepark",
       "type": "park",
@@ -3528,6 +3717,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_62d93357_17d77153",
+      "name": "Kramfors Skatepark",
+      "type": "park",
+      "lat": 62.933569,
+      "lng": 17.771531,
+      "url": "https://www.google.com/maps/search/?api=1&query=62.933569,17.771531",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_50d96314_7d99285",
       "name": "Kreuztal Skateanlage",
       "type": "park",
@@ -3561,6 +3759,15 @@
       "lat": -28.740786,
       "lng": 24.75109,
       "url": "https://www.google.com/maps/search/?api=1&query=-28.740786,24.751090",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_62d62365_22d38293",
+      "name": "Kurikan skeittiparkki",
+      "type": "park",
+      "lat": 62.623646,
+      "lng": 22.382933,
+      "url": "https://www.google.com/maps/search/?api=1&query=62.623646,22.382933",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -3643,6 +3850,15 @@
       "lat": 60.969524,
       "lng": 25.650026,
       "url": "https://www.google.com/maps/search/?api=1&query=60.969524,25.650026",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_22d33529_114d13671",
+      "name": "Lai Chi Kok Park Skatepark",
+      "type": "park",
+      "lat": 22.335292,
+      "lng": 114.136705,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.335292,114.136705",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -3754,6 +3970,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_60d73672_14d98043",
+      "name": "Leif Skatepark i Leksand",
+      "type": "park",
+      "lat": 60.736716,
+      "lng": 14.980432,
+      "url": "https://www.google.com/maps/search/?api=1&query=60.736716,14.980432",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_51d34339_12d37190",
       "name": "Leipzig City Park (Skatepark)",
       "type": "park",
@@ -3852,6 +4077,15 @@
       "lat": 58.499976,
       "lng": 15.507684,
       "url": "https://www.google.com/maps/search/?api=1&query=58.499976,15.507684",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_61d82427_16d09658",
+      "name": "Ljusdals concrete park",
+      "type": "park",
+      "lat": 61.824272,
+      "lng": 16.096576,
+      "url": "https://www.google.com/maps/search/?api=1&query=61.824272,16.096576",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -4393,6 +4627,15 @@
       "source": "Skatehive-Karte"
     },
     {
+      "id": "park_22d33563_114d19103",
+      "name": "Morse Park (Park No. 4) Skateboard Grounds",
+      "type": "park",
+      "lat": 22.335634,
+      "lng": 114.191032,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.335634,114.191032",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_47d05324_6d60753",
       "name": "Morteau Skatepark",
       "type": "park",
@@ -4837,6 +5080,15 @@
       "lat": 59.265832,
       "lng": 15.202528,
       "url": "https://www.google.com/maps/search/?api=1&query=59.265832,15.202528",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_63d28805_18d72553",
+      "name": "Örnsköldsviks Skatepark",
+      "type": "park",
+      "lat": 63.288048,
+      "lng": 18.725529,
+      "url": "https://www.google.com/maps/search/?api=1&query=63.288048,18.725529",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -5635,6 +5887,24 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_22d34359_114d20362",
+      "name": "Po Kong Villiage Road Skatepark",
+      "type": "park",
+      "lat": 22.343591,
+      "lng": 114.203616,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.343591,114.203616",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_22d44352_114d01838",
+      "name": "Pok Oi Hospital Yuen Long Merchants Association Extreme Sports Park",
+      "type": "park",
+      "lat": 22.443516,
+      "lng": 114.018378,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.443516,114.018378",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_27d89239_m101d41306",
       "name": "Polideportivo Villa de Palaú",
       "type": "park",
@@ -6051,6 +6321,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_22d20389_113d54192",
+      "name": "RIDE 2 EXIT",
+      "type": "park",
+      "lat": 22.203892,
+      "lng": 113.541922,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.203892,113.541922",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_54d83847_25d46384",
       "name": "Riedlenčių parkas",
       "type": "park",
@@ -6067,6 +6346,15 @@
       "lng": -80.508917,
       "url": "https://www.google.com/maps/search/?api=1&query=43.516250,-80.508917",
       "source": "Skatehive-Karte"
+    },
+    {
+      "id": "park_63d09572_21d72269",
+      "name": "Ristinummen Skeittialue",
+      "type": "park",
+      "lat": 63.095719,
+      "lng": 21.722691,
+      "url": "https://www.google.com/maps/search/?api=1&query=63.095719,21.722691",
+      "source": "My Maps „Skatemap2026“"
     },
     {
       "id": "park_15d16677_100d13364",
@@ -6377,6 +6665,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_59d99564_30d20421",
+      "name": "School of Modern Sports In Motion",
+      "type": "park",
+      "lat": 59.995641,
+      "lng": 30.204215,
+      "url": "https://www.google.com/maps/search/?api=1&query=59.995641,30.204215",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_58d83949_5d60134",
       "name": "Scooter Hut Arena",
       "type": "park",
@@ -6401,6 +6698,15 @@
       "lat": 60.394221,
       "lng": 5.321897,
       "url": "https://www.google.com/maps/search/?api=1&query=60.394221,5.321897",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_56d85009_53d22702",
+      "name": "Seti Park",
+      "type": "park",
+      "lat": 56.850086,
+      "lng": 53.227023,
+      "url": "https://www.google.com/maps/search/?api=1&query=56.850086,53.227023",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -6437,6 +6743,15 @@
       "lat": 42.562588,
       "lng": -71.204224,
       "url": "https://www.google.com/maps/search/?api=1&query=42.562588,-71.204224",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_22d49506_113d92291",
+      "name": "Shekou Circle Skate Park",
+      "type": "park",
+      "lat": 22.49506,
+      "lng": 113.92291,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.495060,113.922910",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -6844,6 +7159,15 @@
       "lat": 11.074364,
       "lng": -63.976343,
       "url": "https://www.google.com/maps/search/?api=1&query=11.074364,-63.976343",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_62d60345_23d71662",
+      "name": "Skate park Keskinen",
+      "type": "park",
+      "lat": 62.603454,
+      "lng": 23.716623,
+      "url": "https://www.google.com/maps/search/?api=1&query=62.603454,23.716623",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -7303,6 +7627,15 @@
       "lat": 52.268841,
       "lng": 5.178248,
       "url": "https://www.google.com/maps/search/?api=1&query=52.268841,5.178248",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_22d27529_114d17943",
+      "name": "Skateboard Ground at Morrison Hill Road Playground",
+      "type": "park",
+      "lat": 22.275287,
+      "lng": 114.179435,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.275287,114.179435",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -8143,6 +8476,15 @@
       "lat": 53.154353,
       "lng": 18.138757,
       "url": "https://www.google.com/maps/search/?api=1&query=53.154353,18.138757",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_61d35077_16d38018",
+      "name": "Skatepark Bollnäs",
+      "type": "park",
+      "lat": 61.350774,
+      "lng": 16.380177,
+      "url": "https://www.google.com/maps/search/?api=1&query=61.350774,16.380177",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -12622,6 +12964,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_62d78827_22d87351",
+      "name": "Skeittihalli Sauma",
+      "type": "park",
+      "lat": 62.788265,
+      "lng": 22.873512,
+      "url": "https://www.google.com/maps/search/?api=1&query=62.788265,22.873512",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_67d78659_24d81160",
       "name": "Skeittiparkki Oliver",
       "type": "park",
@@ -12673,6 +13024,15 @@
       "lat": 47.097445,
       "lng": 51.896291,
       "url": "https://www.google.com/maps/search/?api=1&query=47.097445,51.896291",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_59d94746_30d57893",
+      "name": "Skeyt Park",
+      "type": "park",
+      "lat": 59.947459,
+      "lng": 30.578929,
+      "url": "https://www.google.com/maps/search/?api=1&query=59.947459,30.578929",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -12739,6 +13099,60 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_59d77482_30d03933",
+      "name": "Skeyt-Park",
+      "type": "park",
+      "lat": 59.774822,
+      "lng": 30.03933,
+      "url": "https://www.google.com/maps/search/?api=1&query=59.774822,30.039330",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_59d98313_30d19761",
+      "name": "Skeyt-Park",
+      "type": "park",
+      "lat": 59.983135,
+      "lng": 30.197605,
+      "url": "https://www.google.com/maps/search/?api=1&query=59.983135,30.197605",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_60d05500_30d47685",
+      "name": "Skeyt-Park",
+      "type": "park",
+      "lat": 60.054998,
+      "lng": 30.476847,
+      "url": "https://www.google.com/maps/search/?api=1&query=60.054998,30.476847",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_59d85262_30d16752",
+      "name": "Skeyt-Park",
+      "type": "park",
+      "lat": 59.852615,
+      "lng": 30.167524,
+      "url": "https://www.google.com/maps/search/?api=1&query=59.852615,30.167524",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_56d80807_59d90172",
+      "name": "Skeyt-Park",
+      "type": "park",
+      "lat": 56.808068,
+      "lng": 59.901716,
+      "url": "https://www.google.com/maps/search/?api=1&query=56.808068,59.901716",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_59d89740_29d76677",
+      "name": "Skeyt-Park Lomonosov",
+      "type": "park",
+      "lat": 59.897399,
+      "lng": 29.766772,
+      "url": "https://www.google.com/maps/search/?api=1&query=59.897399,29.766772",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_53d90108_27d54693",
       "name": "Skeyt-Park Magistr",
       "type": "park",
@@ -12754,6 +13168,15 @@
       "lat": 53.889066,
       "lng": 27.618518,
       "url": "https://www.google.com/maps/search/?api=1&query=53.889066,27.618518",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_59d98403_30d36092",
+      "name": "Skeyt-Park Smena",
+      "type": "park",
+      "lat": 59.984026,
+      "lng": 30.360918,
+      "url": "https://www.google.com/maps/search/?api=1&query=59.984026,30.360918",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -12828,6 +13251,15 @@
       "lat": 35.148277,
       "lng": -89.967339,
       "url": "https://www.google.com/maps/search/?api=1&query=35.148277,-89.967339",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_61d31224_17d05265",
+      "name": "Söderhamns Skatepark",
+      "type": "park",
+      "lat": 61.312243,
+      "lng": 17.052648,
+      "url": "https://www.google.com/maps/search/?api=1&query=61.312243,17.052648",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -13258,6 +13690,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_65d07230_25d41617",
+      "name": "talvikkipuiston skeittiparkki diy",
+      "type": "park",
+      "lat": 65.072302,
+      "lng": 25.416167,
+      "url": "https://www.google.com/maps/search/?api=1&query=65.072302,25.416167",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_m31d08453_150d92488",
       "name": "Tamworth Skate Park",
       "type": "park",
@@ -13664,6 +14105,33 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_22d36183_114d09884",
+      "name": "Tsing Yi Northeast Park skatepark",
+      "type": "park",
+      "lat": 22.361835,
+      "lng": 114.098838,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.361835,114.098838",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_22d29176_113d95116",
+      "name": "Tung Chung North Park Skateboard Ground",
+      "type": "park",
+      "lat": 22.291756,
+      "lng": 113.951164,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.291756,113.951164",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_64d85970_25d46315",
+      "name": "Tupos Pumptrack",
+      "type": "park",
+      "lat": 64.859699,
+      "lng": 25.463149,
+      "url": "https://www.google.com/maps/search/?api=1&query=64.859699,25.463149",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_33d71695_m117d82913",
       "name": "Tustin Legacy Skatepark",
       "type": "park",
@@ -13736,6 +14204,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_22d27970_114d18384",
+      "name": "Urban Park",
+      "type": "park",
+      "lat": 22.279704,
+      "lng": 114.183845,
+      "url": "https://www.google.com/maps/search/?api=1&query=22.279704,114.183845",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_37d60584_m0d97893",
       "name": "Urban Sports Park",
       "type": "park",
@@ -13760,6 +14237,24 @@
       "lat": 54.660637,
       "lng": -5.931886,
       "url": "https://www.google.com/maps/search/?api=1&query=54.660637,-5.931886",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_63d10477_21d61048",
+      "name": "Vaasa Skate Park",
+      "type": "park",
+      "lat": 63.104771,
+      "lng": 21.61048,
+      "url": "https://www.google.com/maps/search/?api=1&query=63.104771,21.610480",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_63d08495_21d67880",
+      "name": "Vaasan harkkohalli",
+      "type": "park",
+      "lat": 63.084948,
+      "lng": 21.678798,
+      "url": "https://www.google.com/maps/search/?api=1&query=63.084948,21.678798",
       "source": "My Maps „Skatemap2026“"
     },
     {
@@ -14207,6 +14702,15 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_65d36900_25d81958",
+      "name": "Yli-Iin skeittiparkki",
+      "type": "park",
+      "lat": 65.369002,
+      "lng": 25.819577,
+      "url": "https://www.google.com/maps/search/?api=1&query=65.369002,25.819577",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_40d86420_m97d59991",
       "name": "York Skatepark",
       "type": "park",
@@ -14369,12 +14873,30 @@
       "source": "My Maps „Skatemap2026“"
     },
     {
+      "id": "park_59d95770_30d26582",
+      "name": "Скейт-парк BETANKURPLAZA",
+      "type": "park",
+      "lat": 59.957704,
+      "lng": 30.265817,
+      "url": "https://www.google.com/maps/search/?api=1&query=59.957704,30.265817",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
       "id": "park_55d86127_37d48341",
       "name": "Скейт-Парк Bunny Hop",
       "type": "park",
       "lat": 55.861265,
       "lng": 37.483405,
       "url": "https://www.google.com/maps/search/?api=1&query=55.861265,37.483405",
+      "source": "My Maps „Skatemap2026“"
+    },
+    {
+      "id": "park_59d87450_30d27681",
+      "name": "Скейт-парк Street Sport Academy (SSA)",
+      "type": "park",
+      "lat": 59.874503,
+      "lng": 30.276808,
+      "url": "https://www.google.com/maps/search/?api=1&query=59.874503,30.276808",
       "source": "My Maps „Skatemap2026“"
     },
     {
