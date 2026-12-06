@@ -64,5 +64,28 @@ echo "   ALLES ERLEDIGT! DEINE NEWS SIND LIVE.        "
 echo "================================================"
 echo ""
 
-read -p "Drücke ENTER zum Schließen..."
+# Bei Erfolg schließt sich das Terminal-Fenster nach kurzer Pause von selbst.
+# (Bei Fehlern bleibt es offen – siehe fail() oben.)
+if [ "${TERM_PROGRAM:-}" = "Apple_Terminal" ]; then
+  echo "Fenster schließt sich in 5 Sekunden..."
+  sleep 5
+  MY_TTY=$(tty)
+  # Läuft unabhängig weiter, nachdem dieses Script beendet ist, und schließt
+  # genau das Fenster, in dem dieses Script lief.
+  nohup osascript \
+    -e 'on run argv' \
+    -e 'delay 1' \
+    -e 'tell application "Terminal"' \
+    -e 'repeat with w in windows' \
+    -e 'repeat with t in tabs of w' \
+    -e 'if tty of t is (item 1 of argv) then' \
+    -e 'close w saving no' \
+    -e 'return' \
+    -e 'end if' \
+    -e 'end repeat' \
+    -e 'end repeat' \
+    -e 'end tell' \
+    -e 'end run' \
+    "$MY_TTY" >/dev/null 2>&1 &
+fi
 exit 0
