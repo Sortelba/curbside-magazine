@@ -1,12 +1,14 @@
-// Macht aus den zuletzt veröffentlichten News drei fertige Instagram-Beiträge
-// (Bild 1080×1350 + Text mit Hashtags und @Erwähnungen) für 10, 16 und 19 Uhr.
+// Macht aus den zuletzt veröffentlichten News EINEN Instagram-Beitrag (Karussell):
+// bis zu 3 Bilder (1080×1350, je eins pro News) + EIN gemeinsamer Text mit
+// Hashtags und @Erwähnungen.
 //
 // Läuft automatisch am Ende von Publish.command (also auch bei Autoscan und beim
 // Veröffentlichen im Admin). Von Hand:  node scripts/make-insta-posts.mjs [--force]
 //   --force   auch Beiträge nehmen, die schon einmal exportiert wurden
 //
 // Ausgabe: exports/instagram/beitraege/  (wird bei jedem Scan mit neuen News ersetzt)
-//   1_10-00_<titel>.jpg + .txt,  2_16-00_…,  3_19-00_…,  plus Plan.txt
+//   1_<titel>.jpg, 2_<titel>.jpg, 3_<titel>.jpg  (Reihenfolge im Karussell)
+//   Text.txt  (gemeinsamer Text für den Beitrag)  plus Plan.txt
 // Welche Beiträge beim letzten Lauf schon da waren, steht in exports/instagram/beitraege/.erledigt.json
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,8 +21,9 @@ const DONE_FILE = path.join(OUT_BASE, '.erledigt.json');
 const SITE = 'curbside.sortelba.com';
 const FORCE = process.argv.includes('--force');
 
-// Der stärkste Beitrag (Platz 1 im Scan) kommt um 19 Uhr, wenn am meisten los ist.
-const SLOTS = ['19:00', '16:00', '10:00'];
+// Ein Beitrag am Abend, wenn am meisten los ist. Platz 1 im Scan = erstes Bild.
+const POST_TIME = '19:00';
+const NUMS = ['1️⃣', '2️⃣', '3️⃣'];
 
 const W = 1080, H = 1350;
 const INK = '#09090b', WHITE = '#fafafa';
@@ -202,26 +205,32 @@ async function renderCard(p, outFile) {
   return !!photo;
 }
 
-function caption(p) {
-  const title = cleanTitle(p.translations?.de?.title || p.title);
-  const body = bodyText(p);
-  let ments = mentionsFor(p);
-  const srcHandle = p.source && ments.find((h) => new RegExp(p.source.split(' ')[0], 'i').test(h));
-  if (srcHandle) ments = ments.filter((h) => h !== srcHandle);
-  const credit = p.source && p.source !== 'CURBSIDE' && p.source !== 'Instagram'
-    ? `📸 / Quelle: ${srcHandle || p.source}` : '';
+// Ein Text für das ganze Karussell: kurzer Anriss pro News, Quellen, @s und Hashtags.
+function carouselCaption(pick) {
+  const intro = pick.length === 1
+    ? '🛹 Neu bei CURBSIDE 👇'
+    : `🛹 ${pick.length} neue Skate-News – einfach durchwischen 👉`;
+  const blocks = pick.map((p, i) => {
+    const title = cleanTitle(p.translations?.de?.title || p.title);
+    const body = bodyText(p, pick.length > 1 ? 230 : 420).replace(/\s*\n+\s*/g, ' ');
+    return [`${NUMS[i] || `${i + 1}.`} ${p.type === 'video' ? '🎥 ' : ''}${title}`, body].filter(Boolean).join('\n');
+  });
+  const sources = [...new Set(pick.map((p) => p.source).filter((s) => s && s !== 'CURBSIDE' && s !== 'Instagram'))];
+  const ments = [...new Set(pick.flatMap(mentionsFor))].slice(0, 10);
+  const tags = [...new Set(pick.flatMap(hashtagsFor))];
+  const ordered = [...BASE_TAGS, ...tags.filter((t) => !BASE_TAGS.includes(t))].slice(0, 25); // Instagram erlaubt max. 30
   return [
-    `${p.type === 'video' ? '🎥' : '🛹'} ${title}`,
+    intro,
     '',
-    body,
+    blocks.join('\n\n'),
     '',
-    `👉 Die ganze Story: https://${SITE}/news/${p.id}/`,
+    `👉 Alle Storys in voller Länge: https://${SITE}`,
     '(Link auch in der Bio)',
-    credit,
+    sources.length ? `📸 / Quellen: ${sources.join(', ')}` : '',
     ments.length ? `\n${ments.join(' ')}` : '',
     '',
     '.',
-    hashtagsFor(p).join(' '),
+    ordered.join(' '),
   ].filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
@@ -270,34 +279,31 @@ async function main() {
     else if (/^\d{4}-\d{2}-\d{2}(-\d+)?$/.test(f) && fs.statSync(full).isDirectory()) fs.rmSync(full, { recursive: true }); // alte Datums-Ordner
   }
 
+  // Bilder in Karussell-Reihenfolge (Platz 1 zuerst), dazu EIN gemeinsamer Text
   const plan = [];
-  const slots = SLOTS.slice(0, pick.length).map((s, i) => ({ s, i })).sort((a, b) => a.s.localeCompare(b.s));
-  // Slot-Zuordnung: Rang i -> SLOTS[i]; Dateinummer nach Uhrzeit
-  for (let rank = 0; rank < pick.length; rank++) {
-    const p = pick[rank];
-    const time = SLOTS[rank];
-    const nr = slots.findIndex((x) => x.i === rank) + 1;
-    const name = `${nr}_${time.replace(':', '-')}_${slug(cleanTitle(p.translations?.de?.title || p.title)) || 'beitrag'}`;
+  for (let i = 0; i < pick.length; i++) {
+    const p = pick[i];
+    const name = `${i + 1}_${slug(cleanTitle(p.translations?.de?.title || p.title)) || 'beitrag'}`;
     const hasPhoto = await renderCard(p, path.join(dir, `${name}.jpg`));
-    const text = caption(p);
-    fs.writeFileSync(path.join(dir, `${name}.txt`), text + '\n');
-    plan.push({ nr, time, name, title: cleanTitle(p.title), url: `https://${SITE}/news/${p.id}/`, hasPhoto });
+    plan.push({ nr: i + 1, name, title: cleanTitle(p.title), url: `https://${SITE}/news/${p.id}/`, hasPhoto });
     done.add(p.id);
-    console.log(`[Instagram] ${time} Uhr: ${cleanTitle(p.title)}${hasPhoto ? '' : '  (kein Foto gefunden, nur Text)'}`);
+    console.log(`[Instagram] Bild ${i + 1}: ${cleanTitle(p.title)}${hasPhoto ? '' : '  (kein Foto gefunden, nur Text)'}`);
   }
-  plan.sort((a, b) => a.nr - b.nr);
+  fs.writeFileSync(path.join(dir, 'Text.txt'), carouselCaption(pick) + '\n');
 
   fs.writeFileSync(path.join(dir, 'Plan.txt'), [
-    `CURBSIDE – Instagram-Plan für ${today()}`,
+    `CURBSIDE – Instagram-Beitrag für ${today()}, ${POST_TIME} Uhr`,
+    `Ein Beitrag mit ${plan.length} Bild${plan.length > 1 ? 'ern (Karussell)' : ''}, Text: Text.txt`,
     '',
-    ...plan.map((x) => `${x.time} Uhr  ${x.title}\n          Bild: ${x.name}.jpg   Text: ${x.name}.txt\n          Seite: ${x.url}`),
+    ...plan.map((x) => `Bild ${x.nr}: ${x.name}.jpg\n        ${x.title}\n        ${x.url}`),
     '',
-    'Tipp: Text aus der .txt-Datei kopieren, @Erwähnungen kurz prüfen und die Accounts',
-    'zusätzlich im Bild markieren. Link in Bio muss auf die Homepage zeigen.',
+    'Tipp: Alle Bilder in dieser Reihenfolge auswählen (Mehrfachauswahl), Text aus',
+    'Text.txt kopieren, @Erwähnungen kurz prüfen und die Accounts zusätzlich auf dem',
+    'passenden Bild markieren. Link in Bio muss auf die Homepage zeigen.',
   ].join('\n') + '\n');
 
   saveState();
-  console.log(`[Instagram] ${plan.length} Beiträge fertig: ${dir}`);
+  console.log(`[Instagram] 1 Beitrag mit ${plan.length} Bildern + Text fertig: ${dir}`);
   openFolder(dir);
 }
 

@@ -49,7 +49,7 @@ if [ $? -eq 0 ]; then
   echo "ERFOLG! Deine Änderungen sind auf dem Weg."
   echo "In ca. 2 Minuten ist die Homepage aktualisiert."
   echo "------------------------------------------------"
-  # Instagram-Beiträge (10/16/19 Uhr) aus den neuen News erstellen.
+  # Instagram-Karussell (bis zu 3 Bilder + 1 Text) aus den neuen News erstellen.
   # Fehler hier ändern nichts am erfolgreichen Publish.
   node "$SCRIPT_DIR/scripts/make-insta-posts.mjs" 2>&1 | grep -v "^Fontconfig" || true
 else
