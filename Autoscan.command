@@ -1,5 +1,10 @@
 #!/bin/bash
 set -u
+set -o pipefail
+
+# Läuft unsichtbar, wenn es über "Curbside Autoscan.app" gestartet wird
+# (AUTOSCAN_HEADLESS=1). Dann gibt es Mac-Benachrichtigungen statt Terminal.
+HEADLESS="${AUTOSCAN_HEADLESS:-0}"
 
 # Immer im Ordner arbeiten, in dem dieses Script liegt (dem echten Projekt).
 # Früher wurde auf ~/curbside-magazine umgeleitet – das war aber eine alte,
@@ -10,7 +15,7 @@ cd "$DIR" || {
   exit 1
 }
 
-clear
+[ "$HEADLESS" = "1" ] || clear
 echo "================================================"
 echo "   CURBSIDE MAGAZINE - AUTOSCAN & PUBLISH       "
 echo "================================================"
@@ -20,14 +25,23 @@ echo ""
 
 PORT=3000
 
+# Benachrichtigung (an/aus im Admin Dashboard → Einstellungen → Benachrichtigungen)
+notify() {
+  node "$DIR/scripts/notify.mjs" "$@" >/dev/null 2>&1 || true
+}
+
 fail() {
+  notify error "Autoscan fehlgeschlagen" "$1"
   echo ""
   echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
   echo " FEHLER: $1"
   echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-  read -p "Drücke ENTER zum Beenden..."
+  [ "$HEADLESS" = "1" ] || read -p "Drücke ENTER zum Beenden..."
   exit 1
 }
+
+echo "Start: $(date '+%Y-%m-%d %H:%M:%S')"
+notify scanStart "Scan startet" "Suche nach neuen Skate-News …"
 
 PID=$(lsof -Pi ":$PORT" -sTCP:LISTEN -t 2>/dev/null | head -1)
 if [ -n "$PID" ]; then
@@ -58,10 +72,24 @@ else
 fi
 
 echo "[2/3] Starte News-Scanner & Auto-Publish (Top 3)..."
-node scripts/auto-publish.mjs || fail "Der Auto-Scan ist fehlgeschlagen. Bitte prüfe server.log."
+SCAN_LOG="$(mktemp)"
+node scripts/auto-publish.mjs 2>&1 | tee "$SCAN_LOG" || fail "Der Auto-Scan ist fehlgeschlagen. Bitte prüfe server.log."
+PUBLISHED=$(sed -n 's/^\[\*\] \([0-9][0-9]*\) veröffentlicht.*/\1/p' "$SCAN_LOG" | tail -1)
+rm -f "$SCAN_LOG"
 
 echo "[3/3] Übertrage Änderungen zu GitHub..."
-echo "" | bash "$DIR/Publish.command" || fail "Publish zu GitHub fehlgeschlagen."
+# Instagram-Beitrag erst nach der Erfolgs-Benachrichtigung erstellen (s. unten)
+echo "" | SKIP_INSTA=1 bash "$DIR/Publish.command" || fail "Publish zu GitHub fehlgeschlagen."
+
+if [ "${PUBLISHED:-0}" -gt 0 ]; then
+  notify scanSuccess "Scan erfolgreich" "$PUBLISHED neue Beiträge veröffentlicht und zu GitHub hochgeladen. Homepage ist in ca. 2 Min. aktuell."
+else
+  notify scanSuccess "Scan erfolgreich" "Keine neuen Beiträge gefunden. Änderungen wurden zu GitHub hochgeladen."
+fi
+
+# Instagram-Karussell aus den neuen News (meldet sich selbst, wenn fertig).
+# Fehler hier ändern nichts am erfolgreichen Publish.
+node "$DIR/scripts/make-insta-posts.mjs" 2>&1 | grep -v "^Fontconfig" || true
 
 echo ""
 echo "================================================"
@@ -71,7 +99,7 @@ echo ""
 
 # Bei Erfolg schließt sich das Terminal-Fenster nach kurzer Pause von selbst.
 # (Bei Fehlern bleibt es offen – siehe fail() oben.)
-if [ "${TERM_PROGRAM:-}" = "Apple_Terminal" ]; then
+if [ "$HEADLESS" != "1" ] && [ "${TERM_PROGRAM:-}" = "Apple_Terminal" ]; then
   echo "Fenster schließt sich in 5 Sekunden..."
   sleep 5
   MY_TTY=$(tty)

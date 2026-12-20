@@ -51,7 +51,10 @@ if [ $? -eq 0 ]; then
   echo "------------------------------------------------"
   # Instagram-Karussell (bis zu 3 Bilder + 1 Text) aus den neuen News erstellen.
   # Fehler hier ändern nichts am erfolgreichen Publish.
-  node "$SCRIPT_DIR/scripts/make-insta-posts.mjs" 2>&1 | grep -v "^Fontconfig" || true
+  # (Beim Autoscan übernimmt Autoscan.command das selbst: SKIP_INSTA=1.)
+  if [ "${SKIP_INSTA:-0}" != "1" ]; then
+    node "$SCRIPT_DIR/scripts/make-insta-posts.mjs" 2>&1 | grep -v "^Fontconfig" || true
+  fi
 else
   echo "------------------------------------------------"
   echo "FEHLER: Konnte nicht zu GitHub übertragen."

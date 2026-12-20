@@ -7,6 +7,7 @@
 // <art>: scanStart | scanSuccess | instagramReady | error (Fehler kommen immer)
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -30,14 +31,32 @@ export function notificationEnabled(kind) {
     }
 }
 
+// Kleine Mitteilungs-App mit Curbside-Logo (liegt in ~/Programme). Fehlt sie,
+// kommt die Meldung ohne Logo direkt über osascript ("Skripteditor").
+const NOTIFIER_APP = path.join(os.homedir(), 'Applications', 'Curbside.app');
+const QUEUE_DIR = path.join(os.homedir(), 'Library', 'Caches', 'curbside-notify');
+
 export function notify(kind, title, message) {
     if (process.platform !== 'darwin' || !notificationEnabled(kind)) return;
+    const oneLine = (v) => String(v).replace(/\s*\n\s*/g, ' ').trim();
+
+    if (fs.existsSync(NOTIFIER_APP)) {
+        try {
+            fs.mkdirSync(QUEUE_DIR, { recursive: true });
+            const file = path.join(QUEUE_DIR, `${Date.now()}-${process.pid}.txt`);
+            fs.writeFileSync(file, `${oneLine(title)}\n${oneLine(message)}\n`);
+            spawnSync('open', ['-g', '-a', NOTIFIER_APP], { stdio: 'ignore', timeout: 10_000 });
+            return;
+        } catch {
+            // weiter mit osascript
+        }
+    }
     // Text als Argumente übergeben, damit Anführungszeichen im Titel nichts kaputt machen
     spawnSync('osascript', [
         '-e', 'on run argv',
         '-e', 'display notification (item 2 of argv) with title "Curbside" subtitle (item 1 of argv)',
         '-e', 'end run',
-        String(title), String(message),
+        oneLine(title), oneLine(message),
     ], { stdio: 'ignore', timeout: 10_000 });
 }
 

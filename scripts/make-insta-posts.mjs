@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import sharp from 'sharp';
+import { notify } from './notify.mjs';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT_BASE = path.join(ROOT, 'exports', 'instagram', 'beitraege');
@@ -305,6 +306,7 @@ async function main() {
   saveState();
   console.log(`[Instagram] 1 Beitrag mit ${plan.length} Bildern + Text fertig: ${dir}`);
   openFolder(dir);
+  notify('instagramReady', 'Instagram-Beitrag fertig', `${plan.length} Bild${plan.length > 1 ? 'er' : ''} + Text liegen bereit – du kannst ihn jetzt hochladen.`);
 }
 
 main().catch((e) => {

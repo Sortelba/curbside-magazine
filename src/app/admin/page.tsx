@@ -162,6 +162,18 @@ function AdminDashboardContent() {
         await saveSettings({ ...settings, showSkatemap: !(settings.showSkatemap ?? true) });
     };
 
+    // Mac-Benachrichtigungen des Autoscans (liest scripts/notify.mjs, Standard: alle an)
+    const notificationOptions = [
+        { id: "scanStart", label: "Scan startet", hint: "Wenn der Autoscan im Hintergrund loslegt." },
+        { id: "scanSuccess", label: "Scan erfolgreich & hochgeladen", hint: "Wenn die neuen Beiträge zu GitHub gepusht wurden." },
+        { id: "instagramReady", label: "Instagram-Beitrag fertig", hint: "Wenn Bilder + Text zum Hochladen bereitliegen." },
+    ] as const;
+    const isNotificationOn = (id: string) => settings.notifications?.[id] ?? true;
+    const toggleNotification = async (id: string) => {
+        const current = { scanStart: true, scanSuccess: true, instagramReady: true, ...(settings.notifications || {}) };
+        await saveSettings({ ...settings, notifications: { ...current, [id]: !isNotificationOn(id) } });
+    };
+
     const toggleCommunityOnHome = async () => {
         const nextValue = !(settings.showCommunity ?? false);
         const newSettings = { ...settings, showCommunity: nextValue };
@@ -588,6 +600,50 @@ function AdminDashboardContent() {
                                             </p>
                                             <p className="mt-2 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground/80">
                                                 Speichert sofort und gilt lokal direkt. Auf der Live-Seite erst nach „Publish to Git“.
+                                            </p>
+                                        </div>
+
+                                        {/* Mac-Benachrichtigungen des Autoscans */}
+                                        <div className="bg-card border-2 border-border rounded-3xl p-6 shadow-sm">
+                                            <p className="text-[10px] font-black uppercase tracking-[0.28em] text-muted-foreground">Autoscan</p>
+                                            <h3 className="text-2xl font-black uppercase italic tracking-tighter">Benachrichtigungen</h3>
+                                            <div className="mt-4 divide-y divide-border">
+                                                {notificationOptions.map((opt) => {
+                                                    const on = isNotificationOn(opt.id);
+                                                    return (
+                                                        <div key={opt.id} className="flex items-center justify-between gap-4 py-3">
+                                                            <div>
+                                                                <p className="font-bold">{opt.label}</p>
+                                                                <p className="text-sm text-muted-foreground">{opt.hint}</p>
+                                                            </div>
+                                                            <div className="flex items-center gap-3 shrink-0">
+                                                                <button
+                                                                    type="button"
+                                                                    aria-label={`Benachrichtigung „${opt.label}“ umschalten`}
+                                                                    onClick={() => toggleNotification(opt.id)}
+                                                                    className={cn(
+                                                                        "relative inline-flex h-7 w-14 items-center rounded-full border-2 transition-colors",
+                                                                        on ? "bg-primary border-primary" : "bg-muted border-border"
+                                                                    )}
+                                                                >
+                                                                    <span className={cn(
+                                                                        "inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform",
+                                                                        on ? "translate-x-7" : "translate-x-1"
+                                                                    )} />
+                                                                </button>
+                                                                <span className={cn(
+                                                                    "w-8 text-xs font-black uppercase italic tracking-[0.2em]",
+                                                                    on ? "text-primary" : "text-muted-foreground"
+                                                                )}>
+                                                                    {on ? "AN" : "AUS"}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                            <p className="mt-2 text-[11px] font-mono uppercase tracking-[0.18em] text-muted-foreground/80">
+                                                Gilt sofort für den nächsten Scan auf diesem Mac. Fehler werden immer gemeldet.
                                             </p>
                                         </div>
 

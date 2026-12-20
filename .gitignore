@@ -48,3 +48,6 @@ exports/
 
 # Auto-Post-Vorschläge (nur lokal fürs Admin Dashboard)
 src/data/auto-candidates.json
+
+# Log des Hintergrund-Autoscans
+autoscan.log

@@ -120,5 +120,10 @@
   "showCommunity": true,
   "analytics": {
     "goatcounter": "curbside"
+  },
+  "notifications": {
+    "scanStart": true,
+    "scanSuccess": true,
+    "instagramReady": true
   }
 }

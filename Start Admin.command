@@ -24,14 +24,15 @@ PORT=3000
 ADMIN_KEY="$(grep -E '^ADMIN_KEY=' "$ROOT_DIR/.env.local" 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '[:space:]"')"
 if [ -z "$ADMIN_KEY" ]; then
   echo "Kein ADMIN_KEY in .env.local gefunden. Bitte eine Zeile ADMIN_KEY=dein-passwort eintragen."
-  read -r -p "Enter zum Schließen..." _
+  [ -t 0 ] && read -r -p "Enter zum Schließen..." _
   exit 1
 fi
 URL="http://localhost:$PORT/admin?key=$ADMIN_KEY"
 
 wait_for_server() {
-  for i in {1..45}; do
-    if curl -fsS "http://localhost:$PORT" >/dev/null 2>&1; then
+  # bis zu 5 Min. (erster Start nach langer Pause kann dauern)
+  for i in {1..300}; do
+    if curl -fsS -o /dev/null --max-time 5 "http://localhost:$PORT" 2>/dev/null; then
       return 0
     fi
     sleep 1
@@ -40,6 +41,8 @@ wait_for_server() {
 }
 
 close_terminal_window() {
+  # Nur wenn per Doppelklick im Terminal gestartet – nicht aus "Curbside Admin.app"
+  [ "${TERM_PROGRAM:-}" = "Apple_Terminal" ] || return 0
   osascript -e 'tell application "Terminal" to close (every window whose frontmost is true)' >/dev/null 2>&1 || true
 }
 
