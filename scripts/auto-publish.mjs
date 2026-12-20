@@ -19,7 +19,7 @@ const BASE_URL = 'http://localhost:3000';
 
 async function waitForServer() {
     let attempts = 0;
-    while (attempts < 15) {
+    while (attempts < 90) { // bis zu 3 Min. (erster Aufruf muss evtl. erst kompilieren)
         try {
             const res = await fetch(`${BASE_URL}/api/settings?key=${KEY}`);
             if (res.ok) return true;

@@ -43,13 +43,18 @@ if [ -n "$PID" ]; then
 else
   echo "[1/3] Starte Server im Hintergrund..."
   nohup npm run dev -- --hostname 127.0.0.1 > "$DIR/server.log" 2>&1 &
-  echo "      Warte auf Initialisierung..."
-  for i in {1..60}; do
-    if curl -fsS "http://localhost:$PORT" >/dev/null 2>&1; then
+  echo "      Warte auf Initialisierung (kann bis zu 15 Min. dauern,"
+  echo "      falls iCloud Dateien erst herunterladen muss)..."
+  READY=0
+  for i in {1..900}; do
+    if curl -fsS -o /dev/null --max-time 5 "http://localhost:$PORT" 2>/dev/null; then
+      READY=1
       break
     fi
+    [ $((i % 30)) -eq 0 ] && echo "      ... noch nicht bereit ($((i / 60)) Min.)"
     sleep 1
   done
+  [ "$READY" -eq 1 ] || fail "Server ist nach 15 Minuten nicht gestartet. Bitte prüfe server.log."
 fi
 
 echo "[2/3] Starte News-Scanner & Auto-Publish (Top 3)..."
