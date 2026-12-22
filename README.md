@@ -28,6 +28,7 @@ swift scripts/set-command-icons.swift
   Weitere Kalender-Seiten: in `src/data/settings.json` unter `"eventSources": ["https://…"]` eintragen.
 - `src/lib/dedupe.ts` – verhindert doppelte Beiträge
 - `scripts/auto-publish.mjs` – Logik hinter Autoscan
+- Autoscan-Erinnerung: `Curbside.app` prüft stündlich (LaunchAgent `com.sortelba.curbside-reminder`), ob heute schon ein Autoscan erfolgreich war. Wenn nicht, erinnert sie zwischen 13 und 22 Uhr alle 3 Stunden; ein Klick startet den Autoscan. Ein/Aus: Admin → Einstellungen → Benachrichtigungen. Neu einrichten: `bash scripts/mac-apps/build.sh --nur-mitteilungen`
 - `scripts/make-insta-posts.mjs` – läuft nach jedem erfolgreichen Publish: macht aus den neuen News EINEN Instagram-Karussell-Beitrag (bis zu 3 Bilder 1080×1350 + ein gemeinsamer `Text.txt` mit Hashtags/@Erwähnungen) für 19 Uhr in `exports/instagram/beitraege/` (ersetzt jedes Mal die vorigen)
 - `scripts/prepare-static-export.mjs` – Build für GitHub Pages
 - `scripts/optimize-uploads.mjs` – verkleinert Bilder in `public/uploads`

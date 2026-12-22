@@ -4,6 +4,9 @@
 #   Curbside Autoscan.app   – startet Autoscan.command unsichtbar (Anmeldeobjekt)
 #   Curbside Admin.app      – öffnet das Admin Dashboard per Doppelklick
 # Aufruf im Projektordner:  bash scripts/mac-apps/build.sh
+# Nur Curbside.app + stündliche Autoscan-Erinnerung neu einrichten (die anderen
+# Apps behalten so ihre macOS-Berechtigungen):
+#                           bash scripts/mac-apps/build.sh --nur-mitteilungen
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 ROOT="$PWD"; HERE="$ROOT/scripts/mac-apps"; DEST="$HOME/Applications"
@@ -30,8 +33,10 @@ applet() { # $1 Quelle, $2 App-Name, $3 Bundle-ID, $4 unsichtbar (1/0)
   [ "$4" = 1 ] && plutil -replace LSUIElement -bool true "$app/Contents/Info.plist"
   codesign --force --deep -s - "$app"; "$LSR" -f "$app"
 }
+if [ "${1:-}" != "--nur-mitteilungen" ]; then
 applet curbside-autoscan.applescript "Curbside Autoscan" com.sortelba.curbside-autoscan 1
 applet curbside-admin.applescript "Curbside Admin" com.sortelba.curbside-admin 0
+fi
 
 # Native Mitteilungs-App
 APP="$DEST/Curbside.app"; rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -55,4 +60,26 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 </dict></plist>
 PLIST
 codesign --force --deep -s - "$APP"; "$LSR" -f "$APP"
+
+# Stündliche Prüfung (nach dem Ruhezustand wird sie beim Aufwachen nachgeholt).
+# Entfernen: launchctl bootout gui/$(id -u)/com.sortelba.curbside-reminder
+#            und die plist-Datei löschen.
+LABEL=com.sortelba.curbside-reminder
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+mkdir -p "$HOME/Library/LaunchAgents"
+cat > "$PLIST" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>$LABEL</string>
+<key>ProgramArguments</key><array>
+<string>/usr/bin/open</string><string>-g</string><string>-n</string>
+<string>-a</string><string>$APP</string><string>--args</string><string>--check</string>
+</array>
+<key>StartCalendarInterval</key><dict><key>Minute</key><integer>0</integer></dict>
+</dict></plist>
+PLIST
+plutil -lint "$PLIST" >/dev/null
+launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" "$PLIST"
 echo "Fertig: Apps liegen in $DEST"

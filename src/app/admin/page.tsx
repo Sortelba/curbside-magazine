@@ -167,10 +167,11 @@ function AdminDashboardContent() {
         { id: "scanStart", label: "Scan startet", hint: "Wenn der Autoscan im Hintergrund loslegt." },
         { id: "scanSuccess", label: "Scan erfolgreich & hochgeladen", hint: "Wenn die neuen Beiträge zu GitHub gepusht wurden." },
         { id: "instagramReady", label: "Instagram-Beitrag fertig", hint: "Wenn Bilder + Text zum Hochladen bereitliegen." },
+        { id: "scanReminder", label: "Erinnerung an Autoscan", hint: "Ab 13 Uhr, wenn heute noch kein Autoscan lief. Anklicken startet ihn." },
     ] as const;
     const isNotificationOn = (id: string) => settings.notifications?.[id] ?? true;
     const toggleNotification = async (id: string) => {
-        const current = { scanStart: true, scanSuccess: true, instagramReady: true, ...(settings.notifications || {}) };
+        const current = { scanStart: true, scanSuccess: true, instagramReady: true, scanReminder: true, ...(settings.notifications || {}) };
         await saveSettings({ ...settings, notifications: { ...current, [id]: !isNotificationOn(id) } });
     };
 

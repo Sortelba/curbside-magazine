@@ -40,6 +40,23 @@ fail() {
   exit 1
 }
 
+# Zustand für die Autoscan-Erinnerung (gelesen von scripts/mac-apps/curbside-notify.swift)
+STATE_DIR="$HOME/Library/Application Support/Curbside"
+LOCK_DIR="$STATE_DIR/scan.lock"
+mkdir -p "$STATE_DIR"
+
+# Nie zwei Autoscans gleichzeitig. Ein Lock von einem abgestürzten Lauf wird ersetzt.
+if ! mkdir "$LOCK_DIR" 2>/dev/null; then
+  OLD_PID=$(cat "$LOCK_DIR/pid" 2>/dev/null)
+  if [ -n "$OLD_PID" ] && ps -p "$OLD_PID" -o command= 2>/dev/null | grep -q "Autoscan.command"; then
+    echo "Es läuft bereits ein Autoscan (PID $OLD_PID). Dieser Start wird beendet."
+    exit 0
+  fi
+fi
+echo "$$" > "$LOCK_DIR/pid"
+trap 'rm -f "$LOCK_DIR/pid"; rmdir "$LOCK_DIR" 2>/dev/null' EXIT
+
+SCAN_STARTED=$(date +%s)
 echo "Start: $(date '+%Y-%m-%d %H:%M:%S')"
 notify scanStart "Scan startet" "Suche nach neuen Skate-News …"
 
@@ -80,6 +97,9 @@ rm -f "$SCAN_LOG"
 echo "[3/3] Übertrage Änderungen zu GitHub..."
 # Instagram-Beitrag erst nach der Erfolgs-Benachrichtigung erstellen (s. unten)
 echo "" | SKIP_INSTA=1 bash "$DIR/Publish.command" || fail "Publish zu GitHub fehlgeschlagen."
+
+# Erfolg merken: für heute keine Erinnerung mehr
+echo "$SCAN_STARTED" > "$STATE_DIR/last-success"
 
 if [ "${PUBLISHED:-0}" -gt 0 ]; then
   notify scanSuccess "Scan erfolgreich" "$PUBLISHED neue Beiträge veröffentlicht und zu GitHub hochgeladen. Homepage ist in ca. 2 Min. aktuell."
