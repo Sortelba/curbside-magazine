@@ -1,5 +1,76 @@
 [
   {
+    "id": "post_1798030841585",
+    "title": "Frohe Weihnachten! Wir machen Pause bis 28. Dezember",
+    "description": "CURBSIDE macht Weihnachtspause: Bis zum 28. Dezember gibt's keine neuen News. Frohe Weihnachten und schöne Feiertage!",
+    "translations": {
+      "de": {
+        "title": "Frohe Weihnachten! Wir machen Pause bis 28. Dezember",
+        "content": "Yo Leute, CURBSIDE macht kurz Weihnachtspause: Bis zum 28. Dezember gibt's hier keine neuen News. Danach geht's wie gewohnt weiter.\n\nBis dahin: Lasst es euch gut gehen, verbringt Zeit mit Familie und Crew und esst ordentlich Plätzchen. Und falls der Boden trocken bleibt, geht eine Runde rollen. Ein neues Deck unterm Baum fährt sich schließlich nicht von allein ein.\n\nAuf der [Skatemap](/skatemap/) findet ihr auch über die Feiertage Spots, Parks und Shops in eurer Nähe.\n\nDanke, dass ihr hier mitlest. Frohe Weihnachten und schöne Feiertage euch allen!\n\nEuer CURBSIDE",
+        "linkLabel": "Zur Skatemap"
+      },
+      "en": {
+        "title": "Merry Christmas! We're Taking a Break Until December 28",
+        "content": "Yo people, CURBSIDE is taking a short Christmas break: no new posts here until December 28. After that, it's back to business as usual.\n\nUntil then: take it easy, spend some time with your family and crew, and eat plenty of cookies. And if the ground stays dry, go for a roll. That new deck under the tree won't break itself in.\n\nThe [Skatemap](/skatemap/) has spots, parks and shops near you over the holidays too.\n\nThanks for reading. Merry Christmas and happy holidays to all of you!\n\nYours, CURBSIDE",
+        "linkLabel": "Open the Skatemap"
+      }
+    },
+    "type": "image",
+    "content": "/uploads/posts/curbside-weihnachten-2026.jpg",
+    "media": {
+      "images": [
+        "/uploads/posts/curbside-weihnachten-2026.jpg"
+      ],
+      "videoUrl": "",
+      "externalLink": "/skatemap/"
+    },
+    "source": "CURBSIDE",
+    "date": "Dec 23, 2026",
+    "tags": [
+      "CURBSIDE",
+      "Weihnachten",
+      "Winterpause"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "post_1798031023557",
+    "title": "SOTY-Party 2026: Thrasher feiert Chloe Covell und Dylan Jaeb",
+    "description": "Thrasher zeigt die Fotos der SOTY-Party 2026: Chloe Covell und Dylan Jaeb bekommen ihre Trophäen, Elissa Steamer steht mit auf der Bühne.",
+    "translations": {
+      "de": {
+        "title": "SOTY-Party 2026: Thrasher feiert Chloe Covell und Dylan Jaeb",
+        "linkLabel": "Alle Fotos bei Thrasher",
+        "content": "Dass Chloe Covell und Dylan Jaeb die Skater of the Year 2026 sind, wisst ihr schon. Jetzt hat Thrasher die Fotos von der Party nachgelegt, auf der die beiden ihre Trophäen bekommen haben.\n\nHistorisch war der Abend auch: Zum ersten Mal gab es neben dem Rusty eine eigene Trophäe für die Frauen, und die zeigt Elissa Steamer. Elissa stand selbst mit auf der Bühne, als Chloe rausgeholt wurde. Laut Thrasher ist der Laden dabei komplett ausgerastet.\n\nMit dabei waren unter anderem Grant Taylor, Miles Silvas und Brandon Turner. Für die Musik sorgten Pep Love und Casual von Hieroglyphics.\n\nDie ganze Fotostrecke findet ihr bei Thrasher, genauso wie die [offizielle SOTY-Verkündung](https://www.thrashermagazine.com/articles/skater-of-the-year-2026/).\n\nFotos: Joe Brook, Ted Schmitz und Dan Zaslavsky\nQuelle: Thrasher Magazine"
+      },
+      "en": {
+        "title": "SOTY Party 2026: Thrasher Celebrates Chloe Covell and Dylan Jaeb",
+        "linkLabel": "All photos at Thrasher",
+        "content": "You already know that Chloe Covell and Dylan Jaeb are the 2026 Skaters of the Year. Now Thrasher has dropped the photos from the party where the two of them got their trophies.\n\nIt was a historic night, too: for the first time there was a separate women's trophy alongside the Rusty, and it depicts Elissa Steamer. Elissa was on stage herself when Chloe was brought out. According to Thrasher, the crowd completely lost it.\n\nGrant Taylor, Miles Silvas and Brandon Turner were among the guests. Pep Love and Casual of Hieroglyphics took care of the music.\n\nYou'll find the full photo gallery at Thrasher, along with the [official SOTY announcement](https://www.thrashermagazine.com/articles/skater-of-the-year-2026/).\n\nPhotos: Joe Brook, Ted Schmitz and Dan Zaslavsky\nSource: Thrasher Magazine"
+      }
+    },
+    "type": "image",
+    "content": "https://www.thrashermagazine.com/mediaV2/k2/items/cache/02c6f35551b7f8adf16ccdcec1faaed7_XL.jpg",
+    "media": {
+      "images": [
+        "https://www.thrashermagazine.com/mediaV2/k2/items/cache/02c6f35551b7f8adf16ccdcec1faaed7_XL.jpg"
+      ],
+      "videoUrl": "",
+      "externalLink": "https://www.thrashermagazine.com/articles/soty-party-2026-photos/"
+    },
+    "source": "Thrasher Magazine",
+    "originalUrl": "https://www.thrashermagazine.com/articles/soty-party-2026-photos/",
+    "date": "Dec 23, 2026",
+    "tags": [
+      "SOTY",
+      "Thrasher",
+      "Chloe Covell",
+      "Dylan Jaeb",
+      "Elissa Steamer"
+    ],
+    "status": "published"
+  },
+  {
     "id": "post_1798027216173_156",
     "title": "Ali Wong hat einen Warnschuss für alle Skater-Dates parat",
     "description": "Comedienne und Schauspielerin Ali Wong hat in ihrem neuesten Standup-Special ziemlich deutliche Worte über Dating-Geschichten mit Skatern verloren. Sie rät erwachsenen Frauen humorvoll davon ab, sich ...",

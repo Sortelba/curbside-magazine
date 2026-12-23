@@ -2,25 +2,8 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import fs from 'fs';
 import path from 'path';
-import os from 'os';
 import { ADMIN_KEY, isAdminKey } from "@/lib/adminAuth";
-
-// Schalter "Erinnerung an Autoscan" für die Curbside.app ablegen. Sie liest ihn
-// außerhalb des Projektordners (siehe scripts/mac-apps/curbside-notify.swift).
-function syncReminderSwitch(on: boolean) {
-    if (process.platform !== 'darwin') return;
-    try {
-        const dir = path.join(os.homedir(), 'Library', 'Application Support', 'Curbside');
-        const offFile = path.join(dir, 'reminder-off');
-        if (on) fs.rmSync(offFile, { force: true });
-        else {
-            fs.mkdirSync(dir, { recursive: true });
-            fs.writeFileSync(offFile, '');
-        }
-    } catch (e) {
-        console.error("Failed to sync autoscan reminder switch", e);
-    }
-}
+import { syncReminderSwitch } from "@/lib/macState";
 
 // Force dynamic rendering so env vars work at runtime
 export const dynamic = 'force-dynamic';
@@ -84,11 +67,12 @@ export async function POST(request: Request) {
         // Merge incoming settings with current (incoming wins)
         // Analytics wird im eigenen Bereich gespeichert (/api/analytics) – hier nicht überschreiben
         const { analytics: _ignored, ...incoming } = settings || {};
-        const finalSettings: { notifications?: { scanReminder?: boolean } } = { ...currentSettings, ...incoming };
+        const finalSettings: { notifications?: { scanReminder?: boolean; pickReminder?: boolean } } = { ...currentSettings, ...incoming };
 
         fs.writeFileSync(filePath, JSON.stringify(finalSettings, null, 2));
 
-        syncReminderSwitch(finalSettings.notifications?.scanReminder !== false);
+        syncReminderSwitch('reminder-off', finalSettings.notifications?.scanReminder !== false);
+        syncReminderSwitch('pick-reminder-off', finalSettings.notifications?.pickReminder !== false);
 
         // Invalidate homepage cache
         revalidatePath('/');

@@ -5,6 +5,7 @@ import { findDuplicate } from '@/lib/dedupe';
 import { rewriteNews, isRewritten, applyRewrite } from '@/lib/gemini';
 import { localizePostImages } from '@/lib/localizeImages';
 import { ADMIN_KEY, isAdminKey } from "@/lib/adminAuth";
+import { markPickSaved } from "@/lib/macState";
 
 export async function POST(request: Request) {
     try {
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
         // Append new post to the top
         const updatedPosts = [post, ...existingPosts];
         fs.writeFileSync(postsFilePath, JSON.stringify(updatedPosts, null, 2));
+        if (post.category === 'pick' && post.status !== 'draft') markPickSaved();
 
         return NextResponse.json({ success: true, message: 'Post saved successfully.' });
 

@@ -10,6 +10,12 @@
 //   last-reminder  Zeit der letzten Erinnerung (Unix-Sekunden)
 //   scan.lock/pid  Prozess-ID des laufenden Autoscans
 //   reminder-off   vorhanden = Erinnerung im Admin Dashboard ausgeschaltet
+//
+// Pick-Erinnerung: freitags erinnert dieselbe Prüfung an "Sortys Pick of the Week",
+// bis an dem Tag einer gespeichert wurde. Ein Klick öffnet "Curbside Admin.app".
+//   last-pick           Zeit, zu der zuletzt ein Pick gespeichert wurde
+//   last-pick-reminder  Zeit der letzten Pick-Erinnerung
+//   pick-reminder-off   vorhanden = im Admin Dashboard ausgeschaltet
 import AppKit
 import UserNotifications
 
@@ -20,6 +26,7 @@ let logURL = queueDir.deletingLastPathComponent().appendingPathComponent("curbsi
 let stateDir = FileManager.default.homeDirectoryForCurrentUser
     .appendingPathComponent("Library/Application Support/Curbside")
 let reminderID = "autoscan-reminder"
+let pickReminderID = "pick-reminder"
 let firstHour = 13, endHour = 22          // Erinnerungen zwischen 13 und 22 Uhr
 let repeatAfter: TimeInterval = 3 * 3600 - 600  // alle 3 Stunden (etwas Spielraum)
 
@@ -43,6 +50,17 @@ func reasonToStayQuiet(now: Date) -> String? {
     if let t = readTime("last-success"), cal.isDate(t, inSameDayAs: now) { return "heute schon gescannt" }
     if scanRunning() { return "Autoscan läuft gerade" }
     if let t = readTime("last-reminder"), now.timeIntervalSince(t) >= 0, now.timeIntervalSince(t) < repeatAfter { return "erst kürzlich erinnert" }
+    return nil
+}
+
+/// Dasselbe für den Pick of the Week (nur freitags).
+func reasonToSkipPick(now: Date) -> String? {
+    let cal = Calendar(identifier: .gregorian), hour = cal.component(.hour, from: now)
+    if FileManager.default.fileExists(atPath: stateDir.appendingPathComponent("pick-reminder-off").path) { return "ausgeschaltet" }
+    if cal.component(.weekday, from: now) != 6 { return "kein Freitag" }   // 1 = Sonntag, 6 = Freitag
+    if hour < firstHour || hour >= endHour { return "außerhalb 13-22 Uhr" }
+    if let t = readTime("last-pick"), cal.isDate(t, inSameDayAs: now) { return "Pick ist schon gespeichert" }
+    if let t = readTime("last-pick-reminder"), now.timeIntervalSince(t) >= 0, now.timeIntervalSince(t) < repeatAfter { return "erst kürzlich erinnert" }
     return nil
 }
 
@@ -72,32 +90,39 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     func remindIfNeeded() {
         let now = Date()
-        if let reason = reasonToStayQuiet(now: now) { log("check: keine Erinnerung (\(reason))"); return }
+        if let reason = reasonToStayQuiet(now: now) { log("check: keine Erinnerung (\(reason))") }
+        else { remind(id: reminderID, subtitle: "Heute noch kein Autoscan", body: "Klicken zum Starten", stamp: "last-reminder", now: now) }
+        if let reason = reasonToSkipPick(now: now) { log("check: keine Pick-Erinnerung (\(reason))") }
+        else { remind(id: pickReminderID, subtitle: "Zeit für den Pick of the Week!", body: "Klicken, um das Admin Dashboard zu öffnen", stamp: "last-pick-reminder", now: now) }
+    }
+
+    func remind(id: String, subtitle: String, body: String, stamp: String, now: Date) {
         let content = UNMutableNotificationContent()
         content.title = "Curbside"
-        content.subtitle = "Heute noch kein Autoscan"
-        content.body = "Klicken zum Starten"
+        content.subtitle = subtitle
+        content.body = body
         content.sound = .default
-        center.add(UNNotificationRequest(identifier: reminderID, content: content, trigger: nil)) { err in
-            log("check: Erinnerung gesendet error=\(String(describing: err))")
+        center.add(UNNotificationRequest(identifier: id, content: content, trigger: nil)) { err in
+            log("check: \(id) gesendet error=\(String(describing: err))")
             guard err == nil else { return }
             try? FileManager.default.createDirectory(at: stateDir, withIntermediateDirectories: true)
-            try? "\(Int(now.timeIntervalSince1970))\n".write(to: stateDir.appendingPathComponent("last-reminder"), atomically: true, encoding: .utf8)
+            try? "\(Int(now.timeIntervalSince1970))\n".write(to: stateDir.appendingPathComponent(stamp), atomically: true, encoding: .utf8)
         }
     }
 
-    // Klick auf die Erinnerung → Autoscan unsichtbar starten
+    // Klick auf die Erinnerung → Autoscan unsichtbar starten bzw. Admin Dashboard öffnen
     func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse,
                                 withCompletionHandler done: @escaping () -> Void) {
-        guard r.notification.request.identifier == reminderID,
+        let id = r.notification.request.identifier
+        guard id == reminderID || id == pickReminderID,
               r.actionIdentifier == UNNotificationDefaultActionIdentifier else { done(); return }
-        if scanRunning() { log("Klick: Autoscan läuft schon"); done(); return }
-        let scanApp = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Applications/Curbside Autoscan.app")
+        if id == reminderID, scanRunning() { log("Klick: Autoscan läuft schon"); done(); return }
+        let target = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent(id == reminderID ? "Applications/Curbside Autoscan.app" : "Applications/Curbside Admin.app")
         let config = NSWorkspace.OpenConfiguration()
         config.activates = false
-        NSWorkspace.shared.openApplication(at: scanApp, configuration: config) { _, error in
-            log("Klick: Autoscan gestartet error=\(String(describing: error))")
+        NSWorkspace.shared.openApplication(at: target, configuration: config) { _, error in
+            log("Klick: \(target.lastPathComponent) gestartet error=\(String(describing: error))")
             done()
         }
     }

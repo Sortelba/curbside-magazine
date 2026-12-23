@@ -162,16 +162,17 @@ function AdminDashboardContent() {
         await saveSettings({ ...settings, showSkatemap: !(settings.showSkatemap ?? true) });
     };
 
-    // Mac-Benachrichtigungen des Autoscans (liest scripts/notify.mjs, Standard: alle an)
+    // Mac-Benachrichtigungen: Autoscan und Erinnerungen (liest scripts/notify.mjs, Standard: alle an)
     const notificationOptions = [
         { id: "scanStart", label: "Scan startet", hint: "Wenn der Autoscan im Hintergrund loslegt." },
         { id: "scanSuccess", label: "Scan erfolgreich & hochgeladen", hint: "Wenn die neuen Beiträge zu GitHub gepusht wurden." },
         { id: "instagramReady", label: "Instagram-Beitrag fertig", hint: "Wenn Bilder + Text zum Hochladen bereitliegen." },
         { id: "scanReminder", label: "Erinnerung an Autoscan", hint: "Ab 13 Uhr, wenn heute noch kein Autoscan lief. Anklicken startet ihn." },
+        { id: "pickReminder", label: "Erinnerung an Pick of the Week", hint: "Jeden Freitag ab 13 Uhr, bis der Pick gespeichert ist. Anklicken öffnet das Admin Dashboard." },
     ] as const;
     const isNotificationOn = (id: string) => settings.notifications?.[id] ?? true;
     const toggleNotification = async (id: string) => {
-        const current = { scanStart: true, scanSuccess: true, instagramReady: true, scanReminder: true, ...(settings.notifications || {}) };
+        const current = { scanStart: true, scanSuccess: true, instagramReady: true, scanReminder: true, pickReminder: true, ...(settings.notifications || {}) };
         await saveSettings({ ...settings, notifications: { ...current, [id]: !isNotificationOn(id) } });
     };
 
@@ -604,9 +605,9 @@ function AdminDashboardContent() {
                                             </p>
                                         </div>
 
-                                        {/* Mac-Benachrichtigungen des Autoscans */}
+                                        {/* Mac-Benachrichtigungen: Autoscan und Erinnerungen */}
                                         <div className="bg-card border-2 border-border rounded-3xl p-6 shadow-sm">
-                                            <p className="text-[10px] font-black uppercase tracking-[0.28em] text-muted-foreground">Autoscan</p>
+                                            <p className="text-[10px] font-black uppercase tracking-[0.28em] text-muted-foreground">Autoscan & Erinnerungen</p>
                                             <h3 className="text-2xl font-black uppercase italic tracking-tighter">Benachrichtigungen</h3>
                                             <div className="mt-4 divide-y divide-border">
                                                 {notificationOptions.map((opt) => {
