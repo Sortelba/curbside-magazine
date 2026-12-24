@@ -1,5 +1,41 @@
 [
   {
+    "id": "post_1798073034337",
+    "title": "Video der Woche: Dylan Jaebs SOTY-Part",
+    "description": "Erst der Schoolyard, dann ein Brett nach dem anderen und zum Schluss der Big-4-Ender: der Part zum Skater of the Year 2026.",
+    "translations": {
+      "de": {
+        "title": "Video der Woche: Dylan Jaebs SOTY-Part",
+        "content": "Skater of the Year 2026 ist er schon, und hier ist der Part dazu: Dylan Jaeb zerlegt erst einen Schoolyard nach allen Regeln der Kunst, dann kommt ein Brett nach dem anderen.\n\nUnd ganz am Schluss: der Big-4-Ender, auf den alle gewartet haben. Falls ihr den Part noch nicht gesehen habt, sind die Feiertage genau die richtige Zeit dafür. Und falls doch: einfach nochmal anschauen!\n\nMein Video der Woche!\n\nQuelle: Thrasher Magazine"
+      },
+      "en": {
+        "title": "Video of the Week: Dylan Jaeb's SOTY Part",
+        "content": "He's already the 2026 Skater of the Year, and here's the part to go with it: Dylan Jaeb starts by taking a schoolyard apart, then it's one heavy hit after another.\n\nAnd right at the end: the Big 4 ender everyone was waiting for. If you haven't seen the part yet, the holidays are the perfect time. And if you have: just watch it again!\n\nMy video of the week!\n\nSource: Thrasher Magazine"
+      }
+    },
+    "type": "video",
+    "content": "https://www.youtube.com/embed/-ljd0AxMo_o",
+    "media": {
+      "images": [
+        "https://img.youtube.com/vi/-ljd0AxMo_o/maxresdefault.jpg"
+      ],
+      "videoUrl": "https://www.youtube.com/embed/-ljd0AxMo_o",
+      "externalLink": "https://www.thrashermagazine.com/articles/videos/dylan-jaeb-video/"
+    },
+    "source": "Thrasher Magazine",
+    "originalUrl": "https://www.thrashermagazine.com/articles/videos/dylan-jaeb-video/",
+    "date": "Dec 24, 2026",
+    "tags": [
+      "Pick of the Week",
+      "Dylan Jaeb",
+      "Thrasher",
+      "Video Part",
+      "SOTY 2026"
+    ],
+    "status": "published",
+    "category": "pick"
+  },
+  {
     "id": "post_1798030841585",
     "title": "Frohe Weihnachten! Wir machen Pause bis 28. Dezember",
     "description": "CURBSIDE macht Weihnachtspause: Bis zum 28. Dezember gibt's keine neuen News. Frohe Weihnachten und schöne Feiertage!",

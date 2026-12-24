@@ -94,6 +94,19 @@ node scripts/auto-publish.mjs 2>&1 | tee "$SCAN_LOG" || fail "Der Auto-Scan ist 
 PUBLISHED=$(sed -n 's/^\[\*\] \([0-9][0-9]*\) veröffentlicht.*/\1/p' "$SCAN_LOG" | tail -1)
 rm -f "$SCAN_LOG"
 
+# Mit Freigabe (an/aus in DashboardSortelba → Überwachung): Hier ist Schluss. Die neuen
+# Beiträge liegen nur auf diesem Mac, bis du sie dort veröffentlichst.
+if [ -f "$STATE_DIR/freigabe-an" ]; then
+  echo "$SCAN_STARTED" > "$STATE_DIR/last-success"
+  if [ "${PUBLISHED:-0}" -gt 0 ]; then
+    notify scanSuccess "Neue Beiträge warten auf dich" "$PUBLISHED neue Beiträge gefunden. Freigeben in DashboardSortelba unter Überwachung."
+  else
+    notify scanSuccess "Scan erfolgreich" "Keine neuen Beiträge gefunden."
+  fi
+  echo "[3/3] Nichts veröffentlicht: wartet auf deine Freigabe in DashboardSortelba → Überwachung."
+  exit 0
+fi
+
 echo "[3/3] Übertrage Änderungen zu GitHub..."
 # Instagram-Beitrag erst nach der Erfolgs-Benachrichtigung erstellen (s. unten)
 echo "" | SKIP_INSTA=1 bash "$DIR/Publish.command" || fail "Publish zu GitHub fehlgeschlagen."
