@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Instagram } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
@@ -54,6 +55,16 @@ export default function Footer() {
                                 {t("footer.contact")}
                             </button>
                         </div>
+                        <a
+                            href="https://www.instagram.com/curbside_sk8_mag/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Curbside auf Instagram"
+                            title="Instagram"
+                            className="p-2 -m-2 text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                            <Instagram className="h-5 w-5" aria-hidden="true" />
+                        </a>
                     </div>
                 </div>
                 <div className="mt-12 border-t border-border pt-8 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/50">
