@@ -1,5 +1,33 @@
 [
   {
+    "id": "event_1798331747364",
+    "title": "Ratiodata Skateboard-Sessions – Skaters Palace Münster",
+    "date": "27.12.2026 - 30.03.2027",
+    "startDateUtc": "2026-12-27",
+    "days": [
+      "2026-12-27",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-12",
+      "2027-01-19",
+      "2027-01-26",
+      "2027-02-02",
+      "2027-02-09",
+      "2027-02-16",
+      "2027-02-23",
+      "2027-03-02",
+      "2027-03-09",
+      "2027-03-16",
+      "2027-03-23",
+      "2027-03-30"
+    ],
+    "location": "Skaters Palace, Münster",
+    "link": "https://www.skaters-palace.de/skatehalle/",
+    "description": "15 kostenlose Skate-Sessions in der Halle des Skaters Palace, für Familien, Kids, FLINTA* und alle, die skaten.\n\nTermine:\nSo, 27.12.2026, 17–21 Uhr\nMo, 04.01. bis Mi, 06.01.2027, 17–21 Uhr\nDanach dienstags 17–21 Uhr bis 30.03.2027\n\nMiniramp und Street-Area, Helm und Schoner gibt es vor Ort. Zweimal im Monat gehören die ersten zwei Stunden FLINTA* oder den Kids unter 13.\n\nEintritt frei, bitte vorher anmelden. Dort siehst du auch, welche Termine schon buchbar sind.",
+    "flyerUrl": "/uploads/events/ratiodata-skateboard-sessions-muenster-2027.jpg"
+  },
+  {
     "id": "event_1796321230901",
     "title": "Skateboard Contest in der Skatehalle Meißen",
     "date": "02.01.2027",
@@ -360,7 +388,7 @@
     "startDateUtc": "2027-06-25",
     "location": "Štvanice, Prag, Tschechien",
     "link": "https://www.mysticsk8cup.cz/en",
-    "description": "Die 32. Ausgabe des Mystic Sk8 Cup auf der Insel Štvanice in Prag – einer der größten und legendärsten Contests Europas in Street, Bowl und Vert.\n\nDisziplin: Street, Bowl, Vert · Pro"
+    "description": "Die 32. Ausgabe des Mystic Sk8 Cup auf der Insel Štvanice in Prag, mit Contests in Street und Bowl, Livebands und DJs. Statt des Vert-Contests gibt es 2027 eine Bowl Legends Session. Dazu ist in der Relax Zone ein neuer Contest geplant, bei dem alle mitmachen können. Tickets sind schon im Verkauf.\n\nDisziplin: Street, Bowl · Pro\n\nInstagram: https://www.instagram.com/p/DhAdKWIstWq/"
   },
   {
     "id": "event_1794360000005",

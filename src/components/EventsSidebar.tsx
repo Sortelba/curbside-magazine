@@ -15,6 +15,8 @@ interface Event {
     link?: string;
     description?: string;
     flyerUrl?: string;
+    /** Einzelne Termintage (YYYY-MM-DD) bei Reihen; ohne Angabe zählt nur der Starttag */
+    days?: string[];
 }
 
 import eventsData from "@/data/events.json";
@@ -35,6 +37,9 @@ const normalizeDateKey = (value?: string) => {
     if (Number.isNaN(parsed.getTime())) return '';
     return toLocalDateKey(parsed);
 };
+
+const isOnDay = (e: Event, dateKey: string) =>
+    e.days?.length ? e.days.includes(dateKey) : normalizeDateKey(e.startDateUtc || e.date) === dateKey;
 
 export default function EventsSidebar() {
     const { t, locale } = useLanguage();
@@ -120,7 +125,7 @@ export default function EventsSidebar() {
 
         for (let day = 1; day <= daysInMonth; day++) {
             const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-            const dayEvents = events.filter(e => normalizeDateKey(e.startDateUtc || e.date) === dateStr);
+            const dayEvents = events.filter(e => isOnDay(e, dateStr));
 
             const hidden = dayEvents.length - MAX_PER_DAY;
             const openDay = () => setSelectedDay({ date: new Date(year, month, day), events: dayEvents });
@@ -188,7 +193,7 @@ export default function EventsSidebar() {
         // Days
         for (let day = 1; day <= daysInMonth; day++) {
             const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-            const hasEvent = events.some(e => normalizeDateKey(e.startDateUtc || e.date) === dateStr);
+            const hasEvent = events.some(e => isOnDay(e, dateStr));
             const isToday = new Date().toDateString() === new Date(year, month, day).toDateString();
 
             days.push(
