@@ -9,33 +9,6 @@ export default function Footer() {
     return (
         <footer className="bg-muted py-12 mt-auto">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="mb-12 rounded-[2rem] border border-border bg-background p-8 md:p-10 text-center">
-                    <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter text-foreground">
-                        {t("footer.support_title")} 🛹
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-2xl text-sm md:text-base leading-relaxed text-muted-foreground">
-                        {t("footer.support_text")}
-                    </p>
-                    <div className="mt-7 flex flex-wrap justify-center gap-3">
-                        <a
-                            href="https://paypal.me/sortelba"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="bg-foreground text-background px-8 py-3 rounded-full text-xs font-black uppercase italic tracking-wider hover:scale-105 transition-all"
-                        >
-                            ❤️ {t("footer.support_donate")}
-                        </a>
-                        <button
-                            onClick={() => window.dispatchEvent(new CustomEvent('open-contact-modal', { detail: { choose: true, topic: 'partner' } }))}
-                            className="border-2 border-foreground text-foreground px-8 py-3 rounded-full text-xs font-black uppercase italic tracking-wider hover:scale-105 transition-all"
-                        >
-                            🤝 {t("footer.support_partner")}
-                        </button>
-                    </div>
-                    <p className="mt-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                        {t("footer.support_note")}
-                    </p>
-                </div>
                 <div className="flex flex-col md:flex-row justify-between items-center">
                     <div className="mb-4 md:mb-0">
                         <Link href="/" className="font-bold text-xl tracking-tighter uppercase italic text-foreground">
@@ -66,6 +39,9 @@ export default function Footer() {
                             <a href="/rss/" className="text-xs font-black uppercase italic tracking-wider hover:underline text-muted-foreground hover:text-foreground transition-colors">
                                 {t("footer.rss")}
                             </a>
+                            <Link href="/support" className="text-xs font-black uppercase italic tracking-wider hover:underline text-muted-foreground hover:text-foreground transition-colors">
+                                {t("footer.support_title")}
+                            </Link>
                         </div>
                     </div>
                     <div className="flex flex-col items-center md:items-end gap-6">

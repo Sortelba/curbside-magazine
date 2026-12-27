@@ -245,6 +245,13 @@
     "pick": {
       "title": "Sortys Pick of the Week",
       "open": "Ansehen"
+    },
+    "support": {
+      "details": "Jeder Beitrag hilft, die laufenden Kosten zu decken und CURBSIDE kostenlos und unabhängig zu halten – ohne Paywall, für die ganze Skate-Szene.",
+      "donate_title": "Spenden",
+      "donate_text": "Einmalig oder regelmäßig, jeder Betrag zählt. Die Spende läuft sicher über PayPal.",
+      "partner_title": "Partner & Werbung",
+      "partner_text": "Möglich sind zum Beispiel Banner, Beiträge, Event-Promo und Social-Media-Posts. Schreib uns über das Kontaktformular, was du vorhast – wir melden uns mit einem Angebot."
     }
   },
   "en": {
@@ -493,6 +500,13 @@
     "pick": {
       "title": "Sorty's Pick of the Week",
       "open": "Check it out"
+    },
+    "support": {
+      "details": "Every contribution helps cover the running costs and keeps CURBSIDE free and independent – no paywall, for the whole skate scene.",
+      "donate_title": "Donate",
+      "donate_text": "One-time or recurring, every amount counts. Donations are handled securely via PayPal.",
+      "partner_title": "Partner & advertising",
+      "partner_text": "Options include banners, articles, event promos and social media posts. Tell us what you have in mind via the contact form and we will get back to you with an offer."
     }
   }
 }
