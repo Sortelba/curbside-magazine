@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Mail, MessageSquare, ArrowLeft, Newspaper, CalendarDays, Users, Hand } from "lucide-react";
+import { X, Mail, MessageSquare, ArrowLeft, Newspaper, CalendarDays, Users, Hand, Handshake } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { ROAD_SVG, SHOP_SVG, PARK_SVG } from "@/lib/mapIcons";
 import { trackEvent } from "@/lib/analytics";
@@ -17,18 +17,21 @@ const TOPICS: { id: string; svg?: string; Icon?: any }[] = [
     { id: "news", Icon: Newspaper },
     { id: "event", Icon: CalendarDays },
     { id: "club", Icon: Users },
+    { id: "partner", Icon: Handshake },
     { id: "other", Icon: Hand },
 ];
 
 export default function ContactModal() {
     const [isOpen, setIsOpen] = useState(false);
     const [choosing, setChoosing] = useState(false);
+    const [highlightTopic, setHighlightTopic] = useState<string | null>(null);
     const { t } = useLanguage();
 
     useEffect(() => {
         // Optional mit { detail: { choose: true } } direkt die Auswahl öffnen
         const handleOpen = (e: Event) => {
             setChoosing(Boolean((e as CustomEvent).detail?.choose));
+            setHighlightTopic((e as CustomEvent).detail?.topic ?? null);
             setIsOpen(true);
         };
         window.addEventListener('open-contact-modal', handleOpen);
@@ -38,6 +41,7 @@ export default function ContactModal() {
     const handleClose = () => {
         setIsOpen(false);
         setChoosing(false);
+        setHighlightTopic(null);
     };
 
     const mailHref = (id: string) =>
@@ -131,7 +135,7 @@ export default function ContactModal() {
                                             key={id}
                                             href={mailHref(id)}
                                             onClick={() => { trackEvent(`kontakt-${id}`, `Kontakt: ${id}`); setTimeout(handleClose, 300); }}
-                                            className="flex items-center gap-4 p-4 rounded-2xl border-2 border-border bg-muted/40 hover:border-foreground hover:bg-muted transition-all group"
+                                            className={`flex items-center gap-4 p-4 rounded-2xl border-2 bg-muted/40 hover:border-foreground hover:bg-muted transition-all group ${highlightTopic === id ? "border-foreground ring-2 ring-foreground/20" : "border-border"}`}
                                         >
                                             <span className="h-11 w-11 shrink-0 rounded-full flex items-center justify-center bg-foreground text-background overflow-hidden">
                                                 {svg ? (

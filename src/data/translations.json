@@ -56,7 +56,12 @@
       "rights": "Alle Rechte vorbehalten.",
       "tagline": "Keep pushing. Unterstütz deine lokalen Shops und hab Spaß!",
       "datenschutz": "Datenschutz",
-      "rss": "RSS-Feed"
+      "rss": "RSS-Feed",
+      "support_title": "Support this project",
+      "support_text": "CURBSIDE ist kostenlos und unabhängig. Mit deiner Spende hilfst du, dass die Seite weiterläuft – für Hosting, neue Spots, Shops, Events und jeden Tag Skate-News.",
+      "support_donate": "Spenden via PayPal",
+      "support_partner": "Partner werden / Werbung anfragen",
+      "support_note": "Du hast einen Shop, eine Marke oder ein Event? Werde Partner und erreiche die Skate-Szene direkt auf CURBSIDE."
     },
     "community": {
       "shops": "Support Skate Shops",
@@ -167,6 +172,12 @@
           "hint": "Feedback, Fragen oder sonstiges",
           "subject": "Hallo CURBSIDE",
           "body": "Hi CURBSIDE,\n\n"
+        },
+        "partner": {
+          "label": "Partner & Werbung",
+          "hint": "Werbung, Sponsoring oder Kooperation auf CURBSIDE anfragen",
+          "subject": "Partner-Anfrage: Werbung auf CURBSIDE",
+          "body": "Hi CURBSIDE,\n\nich interessiere mich für eine Partnerschaft / Werbung auf CURBSIDE.\n\nFirma / Marke:\nAnsprechpartner:\nWebsite / Instagram:\nGewünschte Werbeform (z. B. Banner, Beitrag, Event-Promo, Social Media):\nZeitraum:\nBudgetrahmen:\nNachricht:\n\nViele Grüße\n"
         }
       }
     },
@@ -293,7 +304,12 @@
       "rights": "All rights reserved.",
       "tagline": "Keep pushing. Support local shops and have fun!",
       "datenschutz": "Privacy",
-      "rss": "RSS feed"
+      "rss": "RSS feed",
+      "support_title": "Support this project",
+      "support_text": "CURBSIDE is free and independent. Your donation helps keep the site running – for hosting, new spots, shops, events and skate news every day.",
+      "support_donate": "Donate via PayPal",
+      "support_partner": "Become a partner / ask about advertising",
+      "support_note": "Got a shop, a brand or an event? Become a partner and reach the skate scene directly on CURBSIDE."
     },
     "community": {
       "shops": "Support Skate Shops",
@@ -404,6 +420,12 @@
           "hint": "Feedback, questions or anything else",
           "subject": "Hi CURBSIDE",
           "body": "Hi CURBSIDE,\n\n"
+        },
+        "partner": {
+          "label": "Partner & advertising",
+          "hint": "Ask about advertising, sponsoring or a partnership on CURBSIDE",
+          "subject": "Partner inquiry: advertising on CURBSIDE",
+          "body": "Hi CURBSIDE,\n\nI'm interested in a partnership / advertising on CURBSIDE.\n\nCompany / brand:\nContact person:\nWebsite / Instagram:\nPreferred format (e.g. banner, article, event promo, social media):\nTimeframe:\nBudget range:\nMessage:\n\nBest regards\n"
         }
       }
     },
